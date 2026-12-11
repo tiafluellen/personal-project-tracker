@@ -1,46 +1,100 @@
+
 const projectForm = document.getElementById("projectForm");
 const projectList = document.getElementById("projectList");
+
+const searchInput = document.getElementById("searchInput");
+const categoryFilter = document.getElementById("categoryFilter");
+const statusFilter = document.getElementById("statusFilter");
 
 let projects = [];
 
 projectForm.addEventListener("submit", function (event) {
     event.preventDefault();
 
-    const name = document.getElementById("projectName").value;
-    const description = document.getElementById("projectDescription").value;
-    const category = document.getElementById("projectCategory").value;
-    const status = document.getElementById("projectStatus").value;
-
     const project = {
-        name,
-        description,
-        category,
-        status
+        name: document.getElementById("projectName").value,
+        description: document.getElementById("projectDescription").value,
+        category: document.getElementById("projectCategory").value,
+        status: document.getElementById("projectStatus").value
     };
 
     projects.push(project);
-
     displayProjects();
-
     projectForm.reset();
 });
+
+searchInput.addEventListener("input", displayProjects);
+categoryFilter.addEventListener("change", displayProjects);
+statusFilter.addEventListener("change", displayProjects);
 
 function displayProjects() {
     projectList.innerHTML = "";
 
-    projects.forEach(function (project, index) {
+    const searchTerm = searchInput.value.toLowerCase();
+    const selectedCategory = categoryFilter.value;
+    const selectedStatus = statusFilter.value;
+
+    const filteredProjects = projects
+        .map((project, index) => ({ project, index }))
+        .filter(function (item) {
+            const matchesSearch =
+                item.project.name.toLowerCase().includes(searchTerm);
+
+            const matchesCategory =
+                selectedCategory === "All" ||
+                item.project.category === selectedCategory;
+
+            const matchesStatus =
+                selectedStatus === "All" ||
+                item.project.status === selectedStatus;
+
+            return matchesSearch && matchesCategory && matchesStatus;
+        });
+
+    if (filteredProjects.length === 0) {
+        projectList.textContent = "No matching projects found.";
+        return;
+    }
+
+    filteredProjects.forEach(function (item) {
+        const project = item.project;
+        const index = item.index;
+
         const projectDiv = document.createElement("div");
         projectDiv.className = "project";
 
-        projectDiv.innerHTML = `
-            <h3>${project.name}</h3>
-            <p>${project.description}</p>
-            <p><strong>Category:</strong> ${project.category}</p>
-            <p><strong>Status:</strong> ${project.status}</p>
+        const heading = document.createElement("h3");
+        heading.textContent = project.name;
 
-            <button onclick="editProject(${index})">Edit</button>
-            <button onclick="deleteProject(${index})">Delete</button>
-        `;
+        const description = document.createElement("p");
+        description.textContent = project.description;
+
+        const category = document.createElement("p");
+        category.textContent = "Category: " + project.category;
+
+        const status = document.createElement("p");
+        status.textContent = "Status: " + project.status;
+
+        const editButton = document.createElement("button");
+        editButton.textContent = "Edit";
+        editButton.addEventListener("click", function () {
+            editProject(index);
+        });
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+        deleteButton.addEventListener("click", function () {
+            deleteProject(index);
+        });
+
+        projectDiv.append(
+            heading,
+            description,
+            category,
+            status,
+            editButton,
+            deleteButton
+        );
 
         projectList.appendChild(projectDiv);
     });
@@ -55,12 +109,10 @@ function editProject(index) {
     document.getElementById("projectStatus").value = project.status;
 
     projects.splice(index, 1);
-
     displayProjects();
 }
 
 function deleteProject(index) {
     projects.splice(index, 1);
-
     displayProjects();
 }
