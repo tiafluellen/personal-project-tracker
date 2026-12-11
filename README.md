@@ -4,11 +4,9 @@
 
 Personal Project Tracker is a web application designed to help users organize and manage personal projects in one place. Users can create projects, organize them by category and status, and manage project information.
 
-The application is designed for students, developers, writers, game designers, and other users who work on multiple personal projects.
+The application is designed for students, developers, writers, game designers, and anyone who works on multiple personal projects.
 
-## MVP Features
-
-The current MVP includes the core functionality needed to manage personal projects.
+## Features
 
 - Create projects
 - View projects
@@ -16,19 +14,18 @@ The current MVP includes the core functionality needed to manage personal projec
 - Delete projects
 - Organize projects by category
 - Track project status
-
-Future development may include project progress tracking, saved project data, AI-powered project suggestions, and project summaries.
+- Search projects by name
+- Filter projects by category
+- Filter projects by status
 
 ## Technology Stack
 
 ### Frontend
-
 - HTML
 - CSS
 - JavaScript
 
 ### Development Tools
-
 - Git
 - GitHub
 - Docker
@@ -36,39 +33,37 @@ Future development may include project progress tracking, saved project data, AI
 - Visual Studio Code
 
 ### Containerization
-
 - Docker
 - Nginx
 
-## AI Tools Used
+## Running the Application Locally
 
-AI tools such as ChatGPT and GitHub Copilot are being used during development to assist with coding, debugging, troubleshooting, brainstorming, and documentation.
-
-AI-generated suggestions are reviewed, tested, and modified as needed before being used in the project.
+1. Clone the GitHub repository.
+2. Open the project folder.
+3. Open `frontend/index.html` in a web browser.
 
 ## Docker
 
-The project is containerized using Docker.
+The project uses Docker and Nginx Alpine to serve the frontend application.
 
-The Docker configuration uses an Nginx Alpine image to serve the frontend application. The Docker image can be built locally and run as a container for testing.
-
-Example Docker commands:
+Build the Docker image:
 
 ```bash
 docker build -t personal-project-tracker .
+```
+
+Run the container:
+
+```bash
 docker run -d -p 8080:80 --name personal-project-tracker-container personal-project-tracker
 ```
 
-The application can then be viewed at:
-
-`http://localhost:8080`
+Open `http://localhost:8080` in a browser.
 
 ## CI/CD
 
-GitHub Actions is used to automate project validation.
-
-The CI workflow checks that required project files are present and validates the HTML and JavaScript files. The workflow runs when changes are pushed to the repository and when pull requests are created for the `main` branch.
+GitHub Actions is used to automate project validation. The CI workflow checks required project files and validates the HTML and JavaScript files. Automated tests are also included in the workflow.
 
 ## Git and GitHub Workflow
 
-The project uses feature branches and
+The project uses feature branches to organize development. Changes are committed with descriptive messages, pushed to GitHub, reviewed
