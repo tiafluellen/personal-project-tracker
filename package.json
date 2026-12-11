@@ -1,0 +1,25 @@
+{
+  "name": "personal-project-tracker",
+  "version": "1.0.0",
+  "description": "Personal Project Tracker is a web application designed to help users organize and manage personal projects in one place. Users can create projects, organize them by category and status, and manage project information.",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest --runInBand"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tiafluellen/personal-project-tracker.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/tiafluellen/personal-project-tracker/issues"
+  },
+  "homepage": "https://github.com/tiafluellen/personal-project-tracker#readme",
+  "devDependencies": {
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2"
+  }
+}
